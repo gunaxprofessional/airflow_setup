@@ -1,0 +1,21 @@
+airflow 3.0
+
+1. create folder
+2. 'https://airflow.apache.org/docs/apache-airflow/3.0.6/docker-compose.yaml' download and save it
+3. create env 
+	Set-Content -Path .env -Value "AIRFLOW_UID=50000" -Encoding UTF8
+
+4. create directories
+mkdir dags
+mkdir logs
+mkdir plugins
+mkdir config
+
+5. docker compose up airflow-init
+6. docker compose up
+7.docker compose down
+8.docker compose down → just removes containers & network, but keeps volumes (your data).
+
+docker compose down --volumes → removes volumes too (database, logs, etc. → data wiped).
+
+docker compose down --remove-orphans → removes containers from old services no longer in the file.
