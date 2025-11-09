@@ -56,7 +56,6 @@ x-airflow-common:
     AIRFLOW__CORE__EXECUTOR: CeleryExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
-    PYTHONPATH: /opt/airflow/dags/car_price_ml_dags/../../..
     AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres/airflow
     AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
     AIRFLOW__CORE__FERNET_KEY: ''
@@ -78,8 +77,6 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
-    - ${AIRFLOW_PROJ_DIR:-.}/Files:/opt/airflow/Files
-    - //c/Users/Public/projects/production level/car_price_ml/airflow/dags:/opt/airflow/dags/car_price_ml_dags
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
@@ -134,11 +131,6 @@ services:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
-    volumes:
-      - ./dags:/opt/airflow/dags
-      - ./logs:/opt/airflow/logs
-      - ./plugins:/opt/airflow/plugins
-      - C:/Users/Public/projects/production level/car_price_ml/airflow/dags:/opt/airflow/dags/car_price_ml_dags
 
   airflow-scheduler:
     <<: *airflow-common
@@ -149,18 +141,11 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     restart: always
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
-    volumes:
-      - ./dags:/opt/airflow/dags
-      - ./logs:/opt/airflow/logs
-      - ./plugins:/opt/airflow/plugins
-      - C:/Users/Public/projects/production level/car_price_ml/airflow/dags:/opt/airflow/dags/car_price_ml_dags
 
   airflow-dag-processor:
     <<: *airflow-common
@@ -194,8 +179,6 @@ services:
       # Required to handle warm shutdown of the celery workers properly
       # See https://airflow.apache.org/docs/docker-stack/entrypoint.html#signal-propagation
       DUMB_INIT_SETSID: "0"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     restart: always
     depends_on:
       <<: *airflow-common-depends-on
@@ -213,8 +196,6 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     restart: always
     depends_on:
       <<: *airflow-common-depends-on

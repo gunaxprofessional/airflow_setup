@@ -1,21 +1,105 @@
-airflow 3.0
+# Airflow 3.0 Setup Guide
 
-1. create folder
-2. 'https://airflow.apache.org/docs/apache-airflow/3.0.6/docker-compose.yaml' download and save it
-3. create env 
-	Set-Content -Path .env -Value "AIRFLOW_UID=50000" -Encoding UTF8
+This guide walks you through setting up Apache Airflow 3.0 using Docker Compose.
 
-4. create directories
+---
+
+## ✅ Prerequisites
+
+* Docker installed
+* Docker Compose installed
+* Basic understanding of terminal / PowerShell commands
+
+---
+
+## 🏗️ Step-by-Step Setup
+
+### **1. Create a project folder**
+
+Create a new folder where your Airflow setup will live.
+
+```bash
+mkdir airflow-3.0-setup
+cd airflow-3.0-setup
+```
+
+### **2. Download Docker Compose file**
+
+Download the official Airflow Docker Compose YAML:
+
+```
+https://airflow.apache.org/docs/apache-airflow/3.0.6/docker-compose.yaml
+```
+
+Save it in your project folder.
+
+### **3. Create `.env` file**
+
+On PowerShell:
+
+```powershell
+Set-Content -Path .env -Value "AIRFLOW_UID=50000" -Encoding UTF8
+```
+
+This sets the user ID for Airflow containers.
+
+### **4. Create required directories**
+
+```bash
 mkdir dags
 mkdir logs
 mkdir plugins
 mkdir config
+```
 
-5. docker compose up airflow-init
-6. docker compose up
-7.docker compose down
-8.docker compose down → just removes containers & network, but keeps volumes (your data).
+Airflow will use these folders to mount configurations.
 
-docker compose down --volumes → removes volumes too (database, logs, etc. → data wiped).
+---
 
-docker compose down --remove-orphans → removes containers from old services no longer in the file.
+## ▶️ Running Airflow
+
+### **5. Initialize Airflow DB**
+
+```bash
+docker compose up airflow-init
+```
+
+This sets up the Airflow metadata database.
+
+### **6. Start Airflow**
+
+```bash
+docker compose up
+```
+
+Open UI: [http://localhost:8080](http://localhost:8080)
+
+### **7. Stop Airflow**
+
+```bash
+docker compose down
+```
+
+---
+
+## 🗂️ Docker Compose Shutdown Options
+
+### ✅ **`docker compose down`**
+
+* Removes containers & network
+* **Keeps volumes** (your Airflow database, logs remain)
+
+### ✅ **`docker compose down --volumes`**
+
+* Removes containers, network
+* **Deletes volumes (database, logs, configs wiped)**
+
+### ✅ **`docker compose down --remove-orphans`**
+
+* Deletes containers from services that no longer exist in the current docker-compose.yaml
+
+---
+
+## ✅ You're ready to start building DAGs
+
+Add your DAG files inside the `dags/` folder.
